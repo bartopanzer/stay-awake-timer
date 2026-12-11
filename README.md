@@ -23,7 +23,7 @@ Mobile browsers aggressively turn off the screen after a few seconds of inactivi
 1. Install a userscript manager on your browser:
    * **Desktop:** [Tampermonkey](https://tampermonkey.net) or [Violentmonkey](https://github.io).
    * **Mobile (Android):** Firefox (126+) or Kiwi Browser with Tampermonkey / Violentmonkey.
-2. Open [`1-stay-awake-timer.user.js`](https://github.com) and click **Install** (or install it from **Greasy Fork**).
+2. Click here to install directly: **[Install 1-stay-awake-timer.user.js](https://github.com)** *(or get it on [Greasy Fork](https://greasyfork.org))*.
 
 ---
 
