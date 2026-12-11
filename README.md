@@ -1,27 +1,47 @@
-# 1 Stay Awake Timer
+# ⏰ 1 Stay Awake Timer
 
-Keeps your screen on with a countdown timer. Works on Firefox and Chrome, desktop and mobile.
+A lightweight userscript that prevents your screen from dimming or auto-locking while reading, monitoring pages, or watching content on **desktop and mobile browsers** (Chrome & Firefox).
 
-## Install
+### 💡 The Idea & How It Works
+Mobile browsers aggressively turn off the screen after a few seconds of inactivity, forcing you to constantly tap the display. **1 Stay Awake Timer** solves this cleanly without draining battery with hidden videos or fake mouse movements:
+* Under the hood, it leverages the native browser **[Screen Wake Lock API](https://mozilla.org)** (`navigator.wakeLock`) to request the OS to keep the display awake.
+* It injects a non-intrusive, floating widget directly on the page so you always have visual control over your timer.
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) or Violentmonkey.
-2. Open `1-stay-awake-timer.user.js` and click **Install**.
+---
 
-## Use
+## ✨ Features
+* ⏱️ **Flexible Timers:** Quick presets (**15**, **30**, **60** minutes) or custom duration.
+* ♾️ **Always On Mode:** Keeps the screen awake indefinitely until manually turned off.
+* 🎬 **Auto on Video:** Automatically prevents screen sleep whenever a video is present on the page.
+* 🕰️ **Dual Display:** Switch between a **digital** or **analog** countdown directly on the floating logo.
+* 🔔 **Bell Alarm:** Optional audio alert with popup notification when time is up (*Hotel bell*, *Classic bell*, or *Shift bell*).
+* 🎨 **Customizable UI:** Adjust colors, widget size, and background opacity to match any website.
 
-- Open the Tampermonkey menu on any page: **Settings**, **Show / hide logo**, **Enable / disable script**.
-- Pick 15, 30, 60 or a custom number of minutes, then press **START**. **STOP** resets it. **RESTART** begins again from the full time.
-- **Always On** keeps the screen on until you turn it off.
-- **Auto on video** keeps the screen on while a video is on the page.
-- Tap the logo to start or stop. Drag it to move it. Use `_` to minimize and `×` to turn the script off.
+---
 
-## Features
+## 📲 Installation
+1. Install a userscript manager on your browser:
+   * **Desktop:** [Tampermonkey](https://tampermonkey.net) or [Violentmonkey](https://github.io).
+   * **Mobile (Android):** Firefox (126+) or Kiwi Browser with Tampermonkey / Violentmonkey.
+2. Open [`1-stay-awake-timer.user.js`](https://github.com) and click **Install** (or install it from **Greasy Fork**).
 
-- Digital or analog countdown
-- Bell alarm with a popup: hotel bell, classic bell or shift bell
-- Custom colors, size and background opacity
+---
 
-## Notes
+## 🚀 Usage
 
-- Uses the Screen Wake Lock API. It keeps the screen on but does not simulate mouse or keyboard activity, so it cannot stop an OS or work lock after inactivity.
-- Needs Firefox 126+ or a recent Chrome.
+### Floating Widget Controls
+* **Tap / Click the logo:** Start or pause the timer.
+* **Drag the logo:** Move it anywhere on the screen.
+* **`_` button:** Minimize the widget.
+* **`×` button:** Turn the script off for the current session.
+
+### Timer & Menu Options
+* Open your userscript manager menu (**Tampermonkey / Violentmonkey icon**) on any page to access **Settings**, **Show / hide logo**, or **Enable / disable script**.
+* Select a preset (**15**, **30**, **60**) or enter custom minutes, then press **START**.
+* Use **STOP** to reset or **RESTART** to begin again from the full duration.
+
+---
+
+## ⚠️ Notes & Compatibility
+* **System Limitations:** Because it relies on the standard *Screen Wake Lock API* rather than simulating keyboard/mouse inputs, it prevents screen dimming and mobile auto-lock, but **cannot override strict corporate/OS inactivity locks** (e.g., Windows group policies).
+* **Requirements:** Requires **Firefox 126+** or a modern version of **Chrome / Chromium** (desktop or mobile) over `HTTPS`.
