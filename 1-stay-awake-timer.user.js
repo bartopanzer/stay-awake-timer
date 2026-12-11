@@ -4,6 +4,7 @@
 // @version      0.1
 // @description  Keeps the screen on. On-page logo with a digital or analog countdown, presets, custom minutes, Always On, bell alarm. Settings in the Tampermonkey menu.
 // @author       bartopanzer
+// @license      MIT
 // @homepageURL  https://github.com/bartopanzer/stay-awake-timer
 // @supportURL   https://github.com/bartopanzer/stay-awake-timer/issues
 // @match        *://*/*
@@ -13,6 +14,8 @@
 // @grant        GM_info
 // @noframes
 // @run-at       document-idle
+// @downloadURL https://update.greasyfork.org/scripts/610355/1%20Stay%20Awake%20Timer.user.js
+// @updateURL https://update.greasyfork.org/scripts/610355/1%20Stay%20Awake%20Timer.meta.js
 // ==/UserScript==
 
 (() => {
