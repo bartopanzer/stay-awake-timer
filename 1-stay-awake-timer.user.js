@@ -31,7 +31,7 @@
   // ---------- Storage
   const hasGM = typeof GM_getValue === 'function' && typeof GM_setValue === 'function';
   const DEF = {
-    dur: 15, running: false, end: 0, done: false, always: false, autoVideo: false,
+    dur: 15, running: false, end: 0, done: false, doneAt: 0, always: false, autoVideo: false,
     border: true, flash: false, cb: false,
     popup: false, sound: false, tone: 'hotel', vol: 70, pendingRing: false,
     show: false, controls: true, mini: false, theme: 'digital',
@@ -181,8 +181,8 @@
     b.addEventListener('click', fn);
     return b;
   };
-  const begin = () => { unlock(); stopRing(); set({ running: true, done: false, end: Date.now() + get().dur * 60000, pendingRing: false }); };
-  const stopTimer = () => set({ running: false, done: false, end: 0 });
+  const begin = () => { unlock(); stopRing(); set({ running: true, done: false, doneAt: 0, end: Date.now() + get().dur * 60000, pendingRing: false }); };
+  const stopTimer = () => set({ running: false, done: false, doneAt: 0, end: 0 });
   const startStop = () => { if (get().running) stopTimer(); else begin(); };
   const bStart = mini('START', startStop);
   ctrl.append(bStart, mini('RESTART', begin), mini('SET', () => openSettings()));
@@ -269,8 +269,9 @@
     c = c || get();
     const left = c.end - Date.now();
     const live = c.running && left > 0;
+    const showDone = c.done && c.doneAt && Date.now() - c.doneAt < 15000;
     const fs = document.fullscreenElement;
-    const ok = c.border && (live || c.done) && document.visibilityState === 'visible' && !(fs && fs.tagName === 'VIDEO');
+    const ok = c.border && (live || showDone) && document.visibilityState === 'visible' && !(fs && fs.tagName === 'VIDEO');
     const r = ok ? bigVideo() : null;
     if (!r) { bd.style.display = 'none'; return; }
     const col = live ? borderColor(Math.max(0, Math.min(1, left / (c.dur * 60000))), c.cb) : [255, 59, 48];
@@ -299,7 +300,7 @@
     return b;
   };
   const popBtns = el('div', 'display:flex;gap:8px;margin-top:10px;');
-  popBtns.append(pb('Dismiss', () => { stopRing(); set({ done: false }); }), pb('Restart', () => begin()));
+  popBtns.append(pb('Dismiss', () => { stopRing(); set({ done: false, doneAt: 0 }); }), pb('Restart', () => begin()));
   pop.append(stage, el('div', 'font-size:20px;font-weight:bold;margin-top:4px;pointer-events:none;', "Time's up"), popBtns);
   document.body.append(pop);
   makeDrag(stage, pop, null, savePos);
@@ -328,7 +329,7 @@
   async function update() {
     let c = get();
     if (c.running && Date.now() >= c.end) {
-      c = { ...c, running: false, end: 0, done: true, pendingRing: c.popup || c.sound };
+      c = { ...c, running: false, end: 0, done: true, doneAt: Date.now(), pendingRing: c.popup || c.sound };
       put(c);
     }
     if (c.pendingRing && document.visibilityState === 'visible') {
@@ -472,7 +473,7 @@
     const fl = tog('Flash at the end', 'flash'); fl.style.marginTop = '6px';
     const cbT = tog('Color-blind palette', 'cb'); cbT.style.marginTop = '6px';
     body.append(fl, cbT);
-    body.append(note('Visible tab only. Colors: white, green, yellow, red as time runs out. When time is up the border stays red and blinking until you press Stop, Dismiss or Restart. Not shown in Picture-in-Picture.'));
+    body.append(note('Visible tab only. Colors: white, green, yellow, red as time runs out. When time is up the border blinks red for 15 seconds, then disappears. Not shown in Picture-in-Picture.'));
 
     body.append(h('Alert at the end (optional)'));
     body.append(row(tog('Popup', 'popup', 'flex:1;'), tog('Sound', 'sound', 'flex:1;')));
