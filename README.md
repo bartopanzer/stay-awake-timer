@@ -1,47 +1,63 @@
 # ⏰ 1 Stay Awake Timer
 
-A lightweight userscript that prevents your screen from dimming or auto-locking while reading, monitoring pages, or watching content on **desktop and mobile browsers** (Chrome & Firefox).
+A lightweight userscript that keeps your screen awake **while you are using it** and lets it sleep normally when you are not. Works on **Firefox and Chrome**, desktop and mobile.
 
-### 💡 The Idea & How It Works
-Mobile browsers aggressively turn off the screen after a few seconds of inactivity, forcing you to constantly tap the display. **1 Stay Awake Timer** solves this cleanly without draining battery with hidden videos or fake mouse movements:
-* Under the hood, it leverages the native browser **[Screen Wake Lock API](https://mozilla.org)** (`navigator.wakeLock`) to request the OS to keep the display awake.
-* It injects a non-intrusive, floating widget directly on the page so you always have visual control over your timer.
+### 💡 The Idea
+Set a time, for example 15 minutes. The script simulates screen use for that time:
+* **Any activity** (touch, mouse move, scroll, new video) **restarts the countdown**.
+* **No activity** until the end: the lock is released and the screen dims and turns off **normally**. Safe if you fall asleep watching a video.
+
+It uses the native **[Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API)** (`navigator.wakeLock`). No hidden videos, no fake input.
 
 ---
 
 ## ✨ Features
-* ⏱️ **Flexible Timers:** Quick presets (**15**, **30**, **60** minutes) or custom duration.
-* ♾️ **Always On Mode:** Keeps the screen awake indefinitely until manually turned off.
-* 🎬 **Auto on Video:** Automatically prevents screen sleep whenever a video is present on the page.
-* 🕰️ **Dual Display:** Switch between a **digital** or **analog** countdown directly on the floating logo.
-* 🔔 **Bell Alarm:** Optional audio alert with popup notification when time is up (*Hotel bell*, *Classic bell*, or *Shift bell*).
-* 🎨 **Customizable UI:** Adjust colors, widget size, and background opacity to match any website.
+* ⏱️ **Timers:** presets **15** (default), **30**, **60** minutes, or a custom value.
+* 🔄 **Activity restart:** touch, move, scroll or a new video restarts the countdown.
+* 🟩 **Border around the player:** on by default, can be turned off. It changes color as time runs out: white, green, yellow, red. Optional flash in the last 30 seconds.
+* ♾️ **Always On:** keeps the screen awake until you turn it off.
+* 🎬 **Auto on video:** keeps the screen awake while a video is on the page (off by default).
+* 🔔 **Optional alert at the end:** popup (movable) and bell sound (*Hotel*, *Classic*, *Shift*). Both are off by default. The alert never keeps the screen on.
+* 🕰️ **Optional on-page logo:** digital or analog countdown, movable, colors and size adjustable. Hidden by default.
+* ♿ **Color-blind palette:** switch the border to white, blue, orange, red in Settings.
+
+Default setup is fully passive: no logo, no popup, no sound. Only the menu and the border.
 
 ---
 
 ## 📲 Installation
-1. Install a userscript manager on your browser:
-   * **Desktop:** [Tampermonkey](https://tampermonkey.net) or [Violentmonkey](https://github.io).
-   * **Mobile (Android):** Firefox (126+) or Kiwi Browser with Tampermonkey / Violentmonkey.
-2. Click here to install directly: **[Install 1-stay-awake-timer.user.js](https://github.com)** *(or get it on [Greasy Fork](https://greasyfork.org))*.
+1. Install a userscript manager:
+   * **Desktop:** [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
+   * **Android:** Firefox with Tampermonkey or Violentmonkey.
+2. Install [`1-stay-awake-timer.user.js`](https://github.com/bartopanzer/stay-awake-timer/raw/main/1-stay-awake-timer.user.js) or get it from **Greasy Fork**.
 
 ---
 
 ## 🚀 Usage
 
-### Floating Widget Controls
-* **Tap / Click the logo:** Start or pause the timer.
-* **Drag the logo:** Move it anywhere on the screen.
-* **`_` button:** Minimize the widget.
-* **`×` button:** Turn the script off for the current session.
+### Userscript manager menu
+Open the Tampermonkey / Violentmonkey menu on any page:
+* **Start timer** / **Stop timer**
+* **Always On: toggle**
+* **Settings**
+* **Show / hide logo**
 
-### Timer & Menu Options
-* Open your userscript manager menu (**Tampermonkey / Violentmonkey icon**) on any page to access **Settings**, **Show / hide logo**, or **Enable / disable script**.
-* Select a preset (**15**, **30**, **60**) or enter custom minutes, then press **START**.
-* Use **STOP** to reset or **RESTART** to begin again from the full duration.
+### Settings
+* Duration: 15 / 30 / 60 or custom minutes.
+* Mode: Always On, Auto on video.
+* Border: on/off, flash, color-blind palette.
+* Alert: popup, sound, tone, volume, test.
+* Logo: show, buttons, digital / analog, size, colors, opacity.
+* Info: links, diagnostics (**Copy** to report a problem), **Reset settings**.
+
+### Optional logo
+* **Tap the logo:** start / stop the timer.
+* **Drag:** move it. **`_`** minimizes it. **`×`** hides it (use **Show / hide logo** to bring it back).
 
 ---
 
-## ⚠️ Notes & Compatibility
-* **System Limitations:** Because it relies on the standard *Screen Wake Lock API* rather than simulating keyboard/mouse inputs, it prevents screen dimming and mobile auto-lock, but **cannot override strict corporate/OS inactivity locks** (e.g., Windows group policies).
-* **Requirements:** Requires **Firefox 126+** or a modern version of **Chrome / Chromium** (desktop or mobile) over `HTTPS`.
+## ⚠️ Notes
+* The screen stays on only while the **tab is visible**. It is released in the background and in **Picture-in-Picture**. The border is not shown in Picture-in-Picture.
+* It **cannot override** OS or work policies (for example Windows group policies) or presence status in apps such as Teams.
+* Requires **Firefox 126+** or a modern **Chrome / Chromium**, over `HTTPS`.
+* Found a problem? Open **Settings → Info → Copy** and send it in an [issue](https://github.com/bartopanzer/stay-awake-timer/issues).
